@@ -56,14 +56,14 @@ def snapshot() -> dict:
     print("\nRöster:", ", ".join(f"{k}={NAMES[int(v)]}" for k, v in votes.items()))
     print(f"UP {up} / DOWN {dn} / FLAT {n - up - dn} av {n}  →  {row['beslut']}  (pris {price:,.0f})")
     # Senaste röst per vy, för dashboarden.
-    LOG.parent.mkdir(exist_ok=True)
+    LOG.parent.mkdir(parents=True, exist_ok=True)
     (LOG.parent / "latest_votes.json").write_text(json.dumps(
         {"tid_utc": row["tid_utc"], "votes": {k: int(v) for k, v in votes.items()}}))
     return row
 
 
 def append(row: dict) -> None:
-    LOG.parent.mkdir(exist_ok=True)
+    LOG.parent.mkdir(parents=True, exist_ok=True)
     new = not LOG.exists()
     with open(LOG, "a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
