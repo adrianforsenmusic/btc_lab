@@ -212,7 +212,7 @@ def news_vote(judgments: list[Judgment]) -> tuple[int, float]:
 
 
 def log_judgments(judgments: list[Judgment], vote: int, tilt: float) -> None:
-    LOG_DIR.mkdir(exist_ok=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc).isoformat()
     with open(LOG_DIR / "news_judgments.jsonl", "a") as f:
         f.write(json.dumps({"at": now, "vote": vote, "tilt": tilt,
