@@ -5,3 +5,10 @@ __pycache__/
 data/
 logs/
 dashboard.html
+
+# Keep local logs private; the online workflow commits only its known outputs.
+!/online/logs/
+/online/logs/*
+!/online/logs/paper_log.csv
+!/online/logs/latest_votes.json
+!/online/logs/news_judgments.jsonl

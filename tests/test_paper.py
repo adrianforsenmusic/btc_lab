@@ -3,7 +3,7 @@ import json
 
 import pandas as pd
 
-from lab import paper
+from lab import jev_news, paper
 
 
 def test_main_creates_logs_on_a_clean_checkout(tmp_path, monkeypatch):
@@ -40,3 +40,15 @@ def test_append_can_create_a_nested_log_directory(tmp_path, monkeypatch):
 
     with log.open(newline="") as file:
         assert next(csv.DictReader(file))["tid_utc"] == "2026-12-17T12:00:00+00:00"
+
+
+def test_news_log_can_create_a_nested_log_directory(tmp_path, monkeypatch):
+    logs = tmp_path / "online" / "logs"
+    monkeypatch.setattr(jev_news, "LOG_DIR", logs)
+    assert not logs.parent.exists()
+
+    jev_news.log_judgments([], 0, 0.0)
+
+    record = json.loads((logs / "news_judgments.jsonl").read_text())
+    assert record["vote"] == 0
+    assert record["judgments"] == []
